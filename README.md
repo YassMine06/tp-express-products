@@ -2,6 +2,25 @@
 
 API REST construite avec **Express**, **MongoDB** et **Redis** permettant d'importer les produits depuis [DummyJSON](https://dummyjson.com/products) et de les interroger avec mise en cache Redis.
 
+## Structure du projet
+
+```text
+├── index.js                         # Point d'entrée (connexion DB/Redis + démarrage serveur)
+├── src/
+│   ├── app.js                       # Configuration de l'application Express
+│   ├── config/
+│   │   ├── db.js                    # Connexion MongoDB
+│   │   └── redis.js                 # Connexion Redis
+│   ├── controllers/
+│   │   └── productsController.js    # Logique des endpoints /seed/products et /products
+│   ├── middlewares/
+│   │   └── cache.js                 # Middleware de cache Redis et calcul de durée
+│   └── routes/
+│       └── productsRoutes.js        # Définition des routes
+├── docker-compose.yml
+└── package.json
+```
+
 ## Prérequis
 
 - Node.js (v18+)
